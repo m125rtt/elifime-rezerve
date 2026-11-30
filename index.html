@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nuh & Elif</title>
+  <title>Elif’im</title>
   <style>
     * {
       box-sizing: border-box;
@@ -15,215 +15,248 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #0b0b0f;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #0b0d12;
       color: #ffffff;
     }
 
-    .scene {
+    .screen {
       position: fixed;
       inset: 0;
-      display: none;
+      width: 100%;
+      height: 100%;
+      display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 24px;
+      transition: opacity 0.7s ease, transform 0.7s ease, visibility 0.7s ease;
     }
 
-    .scene.active {
-      display: flex;
+    .screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(1.03);
+    }
+
+    /* 1. EKRAN */
+    #intro-screen {
+      z-index: 20;
     }
 
     .bg-photo {
       position: absolute;
-      inset: -20px;
-      width: calc(100% + 40px);
-      height: calc(100% + 40px);
-      object-fit: cover;
-      filter: blur(10px) brightness(0.58);
-      z-index: 1;
+      inset: -14px;
+      background-image: url("https://i.ibb.co/DJjPYsz/MG-6309.jpg");
+      background-size: cover;
+      background-position: center;
+      filter: blur(3px);
+      transform: scale(1.04);
     }
 
-    .overlay {
+    .bg-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(0, 0, 0, 0.35);
-      z-index: 2;
+      background: linear-gradient(
+        180deg,
+        rgba(8, 10, 15, 0.48) 0%,
+        rgba(8, 10, 15, 0.68) 100%
+      );
     }
 
-    .rain-layer {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    .falling-letter {
-      position: absolute;
-      top: -45px;
-      color: rgba(255, 255, 255, 0.35);
-      font-weight: 800;
-      text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
-      animation: fallAnim linear forwards;
-    }
-
-    @keyframes fallAnim {
-      0% {
-        transform: translateY(0);
-        opacity: 0;
-      }
-      15% {
-        opacity: 1;
-      }
-      85% {
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(110vh);
-        opacity: 0;
-      }
-    }
-
-    .content {
+    .intro-content {
       position: relative;
-      z-index: 4;
-      max-width: 600px;
+      z-index: 2;
       width: 100%;
+      max-width: 680px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .compliment-text {
+      font-size: clamp(1.35rem, 4vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.42;
+      letter-spacing: -0.015em;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .timer-wrap {
+      margin: 26px auto 0;
+      max-width: 240px;
+    }
+
+    .timer-bar {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      overflow: hidden;
+    }
+
+    .timer-fill {
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      transform-origin: left center;
+      animation: shrinkBar 10s linear forwards;
+    }
+
+    .timer-label {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    @keyframes shrinkBar {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+
+    /* 2. EKRAN */
+    #main-screen {
+      z-index: 10;
+      background: radial-gradient(circle at top, #1b2232 0%, #0b0d12 72%);
+      padding: 24px;
+    }
+
+    .main-card {
+      width: 100%;
+      max-width: 440px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 20px;
+      gap: 22px;
+      text-align: center;
     }
 
-    .quote {
-      font-size: 21px;
-      line-height: 1.5;
-      font-weight: 600;
-      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.85);
+    .avatar-ring {
+      width: clamp(180px, 48vw, 235px);
+      height: clamp(180px, 48vw, 235px);
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, #1db954, #6366f1, #ec4899);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
     }
 
-    .quote-final {
-      font-size: 16px;
-      line-height: 1.55;
-      font-weight: 500;
-      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.85);
-    }
-
-    .circle-img {
-      width: 155px;
-      height: 155px;
+    .avatar-img {
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      border: 3px solid rgba(255, 255, 255, 0.55);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      display: block;
+      background-color: #161a22;
+    }
+
+    .second-text {
+      font-size: clamp(1.02rem, 3.2vw, 1.25rem);
+      font-weight: 500;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.94);
+      max-width: 390px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
     }
 
     .spotify-btn {
+      width: 100%;
+      max-width: 310px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      background: #1DB954;
-      color: #07120b;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 16px;
-      padding: 14px 26px;
+      gap: 12px;
+      padding: 15px 24px;
       border-radius: 999px;
-      box-shadow: 0 8px 24px rgba(29, 185, 84, 0.4);
+      background-color: #1db954;
+      color: #08110b;
+      font-size: 1.02rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(29, 185, 84, 0.32);
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .spotify-btn:hover {
+      background-color: #22cf5e;
+      transform: translateY(-2px);
+    }
+
+    .spotify-btn:active {
+      transform: scale(0.98);
+    }
+
+    .spotify-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
     }
   </style>
 </head>
 <body>
 
   <!-- 1. EKRAN -->
-  <div id="scene1" class="scene active">
-    <img src="https://i.ibb.co/DJjPYsz/MG-6309.jpg" alt="" class="bg-photo" />
-    <div class="overlay"></div>
-    <div class="content">
-      <p class="quote">Gülüşün diyorum Elif’im.. Öyle rastgele bir güzellik değil, insanın ömrüne ömür, aklına ise ziyan katan cinsten.</p>
+  <section id="intro-screen" class="screen" aria-label="Giriş Ekranı">
+    <div class="bg-photo"></div>
+    <div class="bg-overlay"></div>
+
+    <div class="intro-content">
+      <p class="compliment-text">“Gülüşün diyorum Elif’im.. Öyle rast gele bir güzellik değil, insanın ömrüne ömür, aklına ziyan katan cinsten..”</p>
+      <div class="timer-wrap">
+        <div class="timer-bar">
+          <div class="timer-fill"></div>
+        </div>
+        <div class="timer-label"><span id="countdown">10</span> sn</div>
+      </div>
     </div>
-  </div>
+  </section>
 
   <!-- 2. EKRAN -->
-  <div id="scene2" class="scene">
-    <img src="https://i.ibb.co/cSTRk5bJ/MG-6313.jpg" alt="" class="bg-photo" />
-    <div class="overlay"></div>
-    <div class="content">
-      <p class="quote">İki güzel gönlün birleşimini biz deneyimlemiş olduk güzelim. İyi ki hayatımdasın, sensiz bir ömür düşünemiyorum. İki gönlün birleşimini de birlikte gösterelim..</p>
-    </div>
-  </div>
+  <main id="main-screen" class="screen hidden" aria-label="Ana Ekran">
+    <div class="main-card">
+      <div class="avatar-ring">
+        <img src="https://i.ibb.co/QFPsVpMr/MG-6310.jpg" alt="Elif’im" class="avatar-img" />
+      </div>
 
-  <!-- 3. EKRAN -->
-  <div id="scene3" class="scene">
-    <img src="https://i.ibb.co/qMV2VprD/MG-6310.jpg" alt="" class="bg-photo" />
-    <div class="overlay"></div>
-    <div id="rainLayer" class="rain-layer"></div>
-    <div class="content">
-      <img src="https://i.ibb.co/qMV2VprD/MG-6310.jpg" alt="" class="circle-img" />
-      <p class="quote-final">Yanımda sen varken fotoğrafın güzel çıkması için başka hiçbir şeye ihtiyacım yok. Saçların, gözlerin, o güzel yüzün… Bir de sana bakınca içime gelen o huzur var ya, iyi ki sen diyebiliyorum.</p>
-      <a id="spotifyLink"
-         href="spotify:track:6xqhaDZqGp3Iv7TTDVaWAX"
-         class="spotify-btn">
-        Şarkımızı Dinle
+      <p class="second-text">“Dünyanın en kalabalık yerinde bile gözlerim hep seni arıyor. İyi ki kesişti yollarımız, iyi ki varsın güzelim…”</p>
+
+      <a
+        id="spotify-link"
+        href="https://open.spotify.com/track/6xqhaDZqGp3Iv7TTDVaWAX?si=2E855s4rSUCKboF45ztemA&utm_source=copy-link"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="spotify-btn"
+      >
+        <svg class="spotify-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12S6.2 22.5 12 22.5 22.5 17.8 22.5 12 17.8 1.5 12 1.5zm4.81 15.14a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.56-1.15a.75.75 0 1 1-.33-1.46c4.58-1.05 8.51-.6 11.67 1.33.36.22.47.69.25 1.03zm1.38-3.07a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 0 1-.55-1.79c4.36-1.32 9.78-.68 13.5 1.6.44.27.58.85.31 1.28zm.12-3.2c-3.87-2.3-10.26-2.51-13.97-1.38a1.12 1.12 0 1 1-.65-2.15c4.26-1.29 11.32-1.04 15.79 1.61a1.12 1.12 0 0 1-1.17 1.92z"/>
+        </svg>
+        <span>Spotify'da Aç</span>
       </a>
     </div>
-  </div>
+  </main>
 
   <script>
-    const scene1 = document.getElementById("scene1");
-    const scene2 = document.getElementById("scene2");
-    const scene3 = document.getElementById("scene3");
-    const rainLayer = document.getElementById("rainLayer");
+    (function () {
+      const DURATION = 10;
+      let remaining = DURATION;
 
-    const letters = ["N", "U", "H", "E", "L", "İ", "F"];
-    let letterIdx = 0;
-    let rainStarted = false;
+      const introScreen = document.getElementById("intro-screen");
+      const mainScreen = document.getElementById("main-screen");
+      const countdownEl = document.getElementById("countdown");
 
-    function spawnLetter() {
-      const span = document.createElement("span");
-      span.className = "falling-letter";
-      span.textContent = letters[letterIdx % letters.length];
-      letterIdx++;
-
-      const duration = 5 + Math.random() * 4;
-      span.style.left = (5 + Math.random() * 90) + "%";
-      span.style.fontSize = (20 + Math.random() * 14) + "px";
-      span.style.animationDuration = duration + "s";
-
-      rainLayer.appendChild(span);
-      setTimeout(() => span.remove(), duration * 1000);
-    }
-
-    function startRain() {
-      if (rainStarted) return;
-      rainStarted = true;
-      for (let i = 0; i < 6; i++) {
-        setTimeout(spawnLetter, i * 300);
+      function switchToMainScreen() {
+        introScreen.classList.add("hidden");
+        mainScreen.classList.remove("hidden");
       }
-      setInterval(spawnLetter, 600);
-    }
 
-    setTimeout(() => {
-      scene1.classList.remove("active");
-      scene2.classList.add("active");
-    }, 10000);
-
-    setTimeout(() => {
-      scene2.classList.remove("active");
-      scene3.classList.add("active");
-      startRain();
-    }, 20000);
-
-    document.getElementById("spotifyLink").addEventListener("click", function (e) {
-      e.preventDefault();
-      const webUrl = "https://open.spotify.com/track/6xqhaDZqGp3Iv7TTDVaWAX?si=XFa2oofXTgm3vKZXR9iCuw";
-      window.location.href = "spotify:track:6xqhaDZqGp3Iv7TTDVaWAX";
-      setTimeout(() => {
-        window.location.href = webUrl;
+      const intervalId = setInterval(() => {
+        remaining -= 1;
+        if (remaining <= 0) {
+          countdownEl.textContent = "0";
+          clearInterval(intervalId);
+          switchToMainScreen();
+        } else {
+          countdownEl.textContent = String(remaining);
+        }
       }, 1000);
-    });
+    })();
   </script>
 </body>
 </html>

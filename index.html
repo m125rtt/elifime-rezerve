@@ -1,8 +1,229 @@
 <!DOCTYPE html>
-<html>
-<body style="background:#111; color:#fff; text-align:center; padding-top:80px; font-family:sans-serif;">
-  <h1>MERT TEST CALISIYOR</h1>
-  <img src="1.jpg" style="width:200px; display:block; margin:20px auto;">
-  <a href="https://open.spotify.com/track/6xqhaDZqGp3Iv7TTDVaWAX" style="color:#1DB954; font-size:22px;">SPOTIFY</a>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuh & Elif</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0b0b0f;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #ffffff;
+    }
+
+    .scene {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .scene.active {
+      display: flex;
+    }
+
+    .bg-photo {
+      position: absolute;
+      inset: -20px;
+      width: calc(100% + 40px);
+      height: calc(100% + 40px);
+      object-fit: cover;
+      filter: blur(10px) brightness(0.58);
+      z-index: 1;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 2;
+    }
+
+    .rain-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .falling-letter {
+      position: absolute;
+      top: -45px;
+      color: rgba(255, 255, 255, 0.35);
+      font-weight: 800;
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+      animation: fallAnim linear forwards;
+    }
+
+    @keyframes fallAnim {
+      0% {
+        transform: translateY(0);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+
+    .content {
+      position: relative;
+      z-index: 4;
+      max-width: 600px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .quote {
+      font-size: 21px;
+      line-height: 1.5;
+      font-weight: 600;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.85);
+    }
+
+    .quote-final {
+      font-size: 16px;
+      line-height: 1.55;
+      font-weight: 500;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.85);
+    }
+
+    .circle-img {
+      width: 155px;
+      height: 155px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    .spotify-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #1DB954;
+      color: #07120b;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(29, 185, 84, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. EKRAN -->
+  <div id="scene1" class="scene active">
+    <img src="https://i.ibb.co/DJjPYsz/MG-6309.jpg" alt="" class="bg-photo" />
+    <div class="overlay"></div>
+    <div class="content">
+      <p class="quote">Gülüşün diyorum Elif’im.. Öyle rastgele bir güzellik değil, insanın ömrüne ömür, aklına ise ziyan katan cinsten.</p>
+    </div>
+  </div>
+
+  <!-- 2. EKRAN -->
+  <div id="scene2" class="scene">
+    <img src="https://i.ibb.co/cSTRk5bJ/MG-6313.jpg" alt="" class="bg-photo" />
+    <div class="overlay"></div>
+    <div class="content">
+      <p class="quote">İki güzel gönlün birleşimini biz deneyimlemiş olduk güzelim. İyi ki hayatımdasın, sensiz bir ömür düşünemiyorum. İki gönlün birleşimini de birlikte gösterelim..</p>
+    </div>
+  </div>
+
+  <!-- 3. EKRAN -->
+  <div id="scene3" class="scene">
+    <img src="https://i.ibb.co/qMV2VprD/MG-6310.jpg" alt="" class="bg-photo" />
+    <div class="overlay"></div>
+    <div id="rainLayer" class="rain-layer"></div>
+    <div class="content">
+      <img src="https://i.ibb.co/qMV2VprD/MG-6310.jpg" alt="" class="circle-img" />
+      <p class="quote-final">Yanımda sen varken fotoğrafın güzel çıkması için başka hiçbir şeye ihtiyacım yok. Saçların, gözlerin, o güzel yüzün… Bir de sana bakınca içime gelen o huzur var ya, iyi ki sen diyebiliyorum.</p>
+      <a id="spotifyLink"
+         href="spotify:track:6xqhaDZqGp3Iv7TTDVaWAX"
+         class="spotify-btn">
+        Şarkımızı Dinle
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const scene1 = document.getElementById("scene1");
+    const scene2 = document.getElementById("scene2");
+    const scene3 = document.getElementById("scene3");
+    const rainLayer = document.getElementById("rainLayer");
+
+    const letters = ["N", "U", "H", "E", "L", "İ", "F"];
+    let letterIdx = 0;
+    let rainStarted = false;
+
+    function spawnLetter() {
+      const span = document.createElement("span");
+      span.className = "falling-letter";
+      span.textContent = letters[letterIdx % letters.length];
+      letterIdx++;
+
+      const duration = 5 + Math.random() * 4;
+      span.style.left = (5 + Math.random() * 90) + "%";
+      span.style.fontSize = (20 + Math.random() * 14) + "px";
+      span.style.animationDuration = duration + "s";
+
+      rainLayer.appendChild(span);
+      setTimeout(() => span.remove(), duration * 1000);
+    }
+
+    function startRain() {
+      if (rainStarted) return;
+      rainStarted = true;
+      for (let i = 0; i < 6; i++) {
+        setTimeout(spawnLetter, i * 300);
+      }
+      setInterval(spawnLetter, 600);
+    }
+
+    setTimeout(() => {
+      scene1.classList.remove("active");
+      scene2.classList.add("active");
+    }, 10000);
+
+    setTimeout(() => {
+      scene2.classList.remove("active");
+      scene3.classList.add("active");
+      startRain();
+    }, 20000);
+
+    document.getElementById("spotifyLink").addEventListener("click", function (e) {
+      e.preventDefault();
+      const webUrl = "https://open.spotify.com/track/6xqhaDZqGp3Iv7TTDVaWAX?si=XFa2oofXTgm3vKZXR9iCuw";
+      window.location.href = "spotify:track:6xqhaDZqGp3Iv7TTDVaWAX";
+      setTimeout(() => {
+        window.location.href = webUrl;
+      }, 1000);
+    });
+  </script>
 </body>
 </html>

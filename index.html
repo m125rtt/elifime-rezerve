@@ -219,9 +219,7 @@
 
       <a
         id="spotify-link"
-        href="https://open.spotify.com/track/6xqhaDZqGp3Iv7TTDVaWAX?si=2E855s4rSUCKboF45ztemA&utm_source=copy-link"
-        target="_blank"
-        rel="noopener noreferrer"
+        href="spotify:track:6xqhaDZqGp3Iv7TTDVaWAX"
         class="spotify-btn"
       >
         <svg class="spotify-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -240,6 +238,10 @@
       const introScreen = document.getElementById("intro-screen");
       const mainScreen = document.getElementById("main-screen");
       const countdownEl = document.getElementById("countdown");
+      const spotifyBtn = document.getElementById("spotify-link");
+
+      const spotifyAppUri = "spotify:track:6xqhaDZqGp3Iv7TTDVaWAX";
+      const spotifyWebUrl = "https://open.spotify.com/track/6xqhaDZqGp3Iv7TTDVaWAX?si=2E855s4rSUCKboF45ztemA&utm_source=copy-link";
 
       function switchToMainScreen() {
         introScreen.classList.add("hidden");
@@ -256,6 +258,18 @@
           countdownEl.textContent = String(remaining);
         }
       }, 1000);
+
+      spotifyBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        const startTime = Date.now();
+        window.location.href = spotifyAppUri;
+
+        setTimeout(() => {
+          if (!document.hidden && Date.now() - startTime < 2200) {
+            window.location.href = spotifyWebUrl;
+          }
+        }, 1200);
+      });
     })();
   </script>
 </body>

@@ -11,65 +11,231 @@
       padding: 0;
     }
 
-    html, body {
-      width: 100%;
-      height: 100%;
+    body {
+      width: 100vw;
+      height: 100vh;
       overflow: hidden;
-      background-color: #0b0b0f;
+      background: #0d0d12;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: #ffffff;
+      color: #fff;
     }
 
-    .scene {
+    .screen {
       position: fixed;
       inset: 0;
-      display: flex;
-      flex-direction: column;
+      display: none;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 28px;
+      padding: 24px;
       opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 1.4s ease, visibility 1.4s ease;
+      transition: opacity 1.2s ease;
     }
 
-    .scene.active {
+    .screen.show {
+      display: flex;
+    }
+
+    .screen.visible {
       opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
     }
 
-    .bg-photo {
+    .bg-img {
       position: absolute;
-      inset: -24px;
-      background-size: cover;
-      background-position: center;
-      filter: blur(11px) brightness(0.6);
-      transform: scale(1.06);
-      z-index: 0;
-    }
-
-    .overlay {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at center, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.65) 100%);
+      inset: -20px;
+      width: calc(100% + 40px);
+      height: calc(100% + 40px);
+      object-fit: cover;
+      filter: blur(10px) brightness(0.62);
       z-index: 1;
     }
 
-    .falling-letters {
+    .dark-layer {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 2;
+    }
+
+    .rain-box {
       position: absolute;
       inset: 0;
       overflow: hidden;
       pointer-events: none;
-      z-index: 1;
+      z-index: 3;
     }
 
-    .letter-drop {
+    .drop-char {
       position: absolute;
-      top: -60px;
-      color: rgba(255, 255, 255, 0.28);
+      top: -40px;
+      color: rgba(255, 255, 255, 0.35);
+      font-weight: 800;
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+      animation: rain linear forwards;
+    }
+
+    @keyframes rain {
+      0% {
+        transform: translateY(0);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+
+    .box {
+      position: relative;
+      z-index: 4;
+      max-width: 600px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .text {
+      font-size: 22px;
+      line-height: 1.5;
+      font-weight: 600;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.85);
+    }
+
+    .text-small {
+      font-size: 16px;
+      line-height: 1.55;
+      font-weight: 500;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.85);
+    }
+
+    .round-photo {
+      width: 155px;
+      height: 155px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    .spot-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #1DB954;
+      color: #07120b;
+      text-decoration: none;
       font-weight: 700;
-      letter-spacing: 2px;
-      text-shadow: 0 0 14px rgba(255
+      font-size: 16px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(29, 185, 84, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. EKRAN -->
+  <div id="s1" class="screen show visible">
+    <img src="https://i.ibb.co/DJjPYsz/MG-6309.jpg" alt="" class="bg-img" />
+    <div class="dark-layer"></div>
+    <div class="box">
+      <p class="text">Gülüşün diyorum Elif’im.. Öyle rastgele bir güzellik değil, insanın ömrüne ömür, aklına ise ziyan katan cinsten.</p>
+    </div>
+  </div>
+
+  <!-- 2. EKRAN -->
+  <div id="s2" class="screen">
+    <img src="https://i.ibb.co/cSTRk5bJ/MG-6313.jpg" alt="" class="bg-img" />
+    <div class="dark-layer"></div>
+    <div class="box">
+      <p class="text">İki güzel gönlün birleşimini biz deneyimlemiş olduk güzelim. İyi ki hayatımdasın, sensiz bir ömür düşünemiyorum. İki gönlün birleşimini de birlikte gösterelim..</p>
+    </div>
+  </div>
+
+  <!-- 3. EKRAN -->
+  <div id="s3" class="screen">
+    <img src="https://i.ibb.co/qMV2VprD/MG-6310.jpg" alt="" class="bg-img" />
+    <div class="dark-layer"></div>
+    <div id="rainBox" class="rain-box"></div>
+    <div class="box">
+      <img src="https://i.ibb.co/qMV2VprD/MG-6310.jpg" alt="" class="round-photo" />
+      <p class="text-small">Yanımda sen varken fotoğrafın güzel çıkması için başka hiçbir şeye ihtiyacım yok. Saçların, gözlerin, o güzel yüzün… Bir de sana bakınca içime gelen o huzur var ya, iyi ki sen diyebiliyorum.</p>
+      <a id="openSpot"
+         href="spotify:track:6xqhaDZqGp3Iv7TTDVaWAX"
+         class="spot-btn">
+        Spotify'da Aç
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const s1 = document.getElementById("s1");
+    const s2 = document.getElementById("s2");
+    const s3 = document.getElementById("s3");
+    const rainBox = document.getElementById("rainBox");
+
+    const chars = ["N", "U", "H", "E", "L", "İ", "F"];
+    let idx = 0;
+
+    function dropChar() {
+      const el = document.createElement("span");
+      el.className = "drop-char";
+      el.textContent = chars[idx % chars.length];
+      idx++;
+
+      const dur = 5 + Math.random() * 4;
+      el.style.left = (5 + Math.random() * 90) + "%";
+      el.style.fontSize = (20 + Math.random() * 14) + "px";
+      el.style.animationDuration = dur + "s";
+
+      rainBox.appendChild(el);
+      setTimeout(() => el.remove(), dur * 1000);
+    }
+
+    function startRain() {
+      for (let i = 0; i < 6; i++) {
+        setTimeout(dropChar, i * 300);
+      }
+      setInterval(dropChar, 600);
+    }
+
+    setTimeout(() => {
+      s1.classList.remove("visible");
+      setTimeout(() => {
+        s1.classList.remove("show");
+        s2.classList.add("show");
+        setTimeout(() => s2.classList.add("visible"), 50);
+      }, 1200);
+    }, 10000);
+
+    setTimeout(() => {
+      s2.classList.remove("visible");
+      setTimeout(() => {
+        s2.classList.remove("show");
+        s3.classList.add("show");
+        setTimeout(() => s3.classList.add("visible"), 50);
+        startRain();
+      }, 1200);
+    }, 21200);
+
+    document.getElementById("openSpot").addEventListener("click", function (e) {
+      e.preventDefault();
+      const webLink = "https://open.spotify.com/track/6xqhaDZqGp3Iv7TTDVaWAX?si=XFa2oofXTgm3vKZXR9iCuw";
+      window.location.href = "spotify:track:6xqhaDZqGp3Iv7TTDVaWAX";
+      setTimeout(() => {
+        window.location.href = webLink;
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
+
